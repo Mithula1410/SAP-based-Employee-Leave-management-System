@@ -34,5 +34,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+          name: github-pages-${{ github.run_attempt }}
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Confirm the public demo is reachable
+        env:
+          DEMO_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          echo "Public demo $DEMO_URL"
+          for attempt in {1..12}; do
+            if curl --fail --location --silent --show-error --max-time 12 "$DEMO_URL" -o "$RUNNER_TEMP/orbit.html" && grep -Fq 'Orbit · Leave Operations' "$RUNNER_TEMP/orbit.html" && grep -Fq 'id="calendar"' "$RUNNER_TEMP/orbit.html"; then
+              echo "Verified public Orbit dashboard"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
