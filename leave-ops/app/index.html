@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit · Leave Operations</title>
+<link rel="stylesheet" href="style.css"><script defer src="main.js"></script>
+</head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" stroke="#9388ff" fill="none" stroke-width="7"/><ellipse cx="20" cy="20" rx="21" ry="7" transform="rotate(-40 20 20)" stroke="#6ee5d3" fill="none" stroke-width="3"/></svg>Orbit</div>
+<div class="navlabel">Workspace</div>
+<nav aria-label="Workspace">
+<button data-page="Overview" aria-current="page"><span data-icon="grid"></span>Overview</button>
+<button data-page="Requests"><span data-icon="inbox"></span>Requests <span id="badge"></span></button>
+<button data-page="Calendar"><span data-icon="calendar"></span>Calendar</button>
+<button data-page="Activity"><span data-icon="activity"></span>Activity</button>
+</nav>
+<div class="bottom">
+<button id="reset" hidden><span data-icon="refresh"></span>Reset demo</button>
+<div class="system"><span data-icon="layers"></span><div>Leave Operations<small id="mode"></small></div></div>
+</div>
+</aside>
+<div class="workspace">
+<header class="bar"><div class="trail"><span data-icon="layers"></span> People <span class="divider">/</span> <b id="crumb">Overview</b></div>
+<div class="bar tools">
+<a id="sapLink" hidden href="/worklist/index.html">SAPUI5</a>
+<button id="refresh" title="Refresh records" aria-label="Refresh records"><span data-icon="refresh"></span></button>
+<button id="updates" title="View activity" aria-label="View activity"><span data-icon="bell"></span></button>
+<div class="avatar" id="avatar"></div><div class="identity"><label hidden id="identity"><select id="user" aria-label="Demo identity"></select></label><b id="account"></b><small id="context"></small></div></div></header>
+<main>
+<div class="bar top"><div><h1 id="title">Leave overview</h1><p id="summary"></p></div>
+<div class="bar actions"><label id="yearLabel" hidden>Year <select id="year"></select></label><button id="export"><span data-icon="download"></span>Export CSV</button><button class="primary" id="review" hidden><span data-icon="check"></span>Review next</button><button class="primary" hidden id="new"><span data-icon="plus"></span>Request leave</button></div></div>
+<p id="notice" role="status"></p>
+<div id="content">
+<section id="cards" aria-label="Leave metrics"></section>
+<div id="visuals">
+<section class="panel" id="schedule"><div class="bar"><h2 id="calendarTitle">Team calendar</h2><div class="bar pager"><button id="prev" aria-label="Previous week">‹</button><b id="week"></b><button id="next" aria-label="Next week">›</button></div></div>
+<div class="scroll"><table id="calendar"></table></div>
+<div class="legend"><span><i></i>Approved</span><span><i class="hold"></i>Pending</span><button id="today">This week</button></div>
+</section>
+<section class="panel" id="distribution"><div class="bar"><h2>Request status</h2><span class="muted">All dates</span></div><div id="breakdown"></div></section>
+</div>
+<section class="panel" id="register"><div class="bar"><h2 id="listTitle">Requests</h2><div class="bar filters"><label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search requests" aria-label="Search employee or leave type"></label><select id="filter" aria-label="Status"><option>All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Withdrawn</option><option>Coverage conflicts</option></select><select id="sort" aria-label="Sort requests"><option>Priority</option><option>Start date</option><option>Most days</option><option>Employee</option></select></div></div>
+<div class="scroll"><table><thead><tr><th>Employee</th><th>Leave type</th><th>Dates</th><th>Days</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel" id="history" hidden><div class="bar"><h2>Recent activity</h2><select id="eventFilter" aria-label="Filter activity"><option>All activity</option><option>Messages</option><option>Decisions</option><option>Edits</option></select></div><div id="feed"></div></section>
+</div>
+<footer><span id="smallMode"></span>Workdays exclude weekends. Annual and personal leave share one allowance.</footer>
+</main></div>
+<dialog id="editor" aria-labelledby="dialogTitle"><form id="form"><div class="bar"><h2 id="dialogTitle">Request leave</h2><button type="button" id="close" aria-label="Close">×</button></div>
+<div id="fields"><label>Leave type<select name="kind"><option>Annual</option><option>Personal</option></select></label>
+<div class="dates"><label>From<input type="date" name="startsOn" required></label><label>Through<input type="date" name="endsOn" required></label></div>
+<p id="estimate"></p><label>Reason (optional)<textarea name="reason" maxlength="240"></textarea></label></div>
+<div id="details"></div><label id="noteLabel"><span id="noteTitle">Message or decision note</span><textarea name="note" maxlength="240" placeholder="Write a message"></textarea></label>
+<p role="alert" id="error"></p><div id="actions" class="bar"></div></form></dialog>
+</body></html>

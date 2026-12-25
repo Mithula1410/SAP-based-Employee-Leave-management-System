@@ -1,0 +1,10 @@
+.metadata/
+.capture/
+node_modules/
+*.sqlite*
+*.log
+*.zip
+.env*
+*.pem
+*.key
+.DS_Store

@@ -1,0 +1,5 @@
+@MappingRole: true
+define role ZI_LEAVE_OVERLAP {
+  grant select on ZI_LEAVE_OVERLAP
+    where (EmployeeId) = aspect pfcg_auth( ZLO_RAP, ZLO_EMP, ACTVT = '03' );
+}

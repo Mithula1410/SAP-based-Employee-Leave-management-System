@@ -1,0 +1,15 @@
+@AbapCatalog.sqlViewName: 'ZLOASGN'
+@EndUserText.label: 'Leave approval organizational assignment'
+@AccessControl.authorizationCheck: #CHECK
+@OData.publish: true
+define view ZLO_Assignment as select from pa0001
+{
+  key pernr as PersonnelNumber,
+  key begda as ValidFrom,
+  key endda as ValidTo,
+  key seqnr as SequenceNumber,
+      bukrs as CompanyCode,
+      kokrs as ControllingArea,
+      kostl as CostCenter
+}
+where sprps = '' and histo = ''

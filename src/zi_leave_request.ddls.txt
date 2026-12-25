@@ -1,0 +1,60 @@
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@Metadata.allowExtensions: true
+@EndUserText.label: 'Leave Request Management'
+
+define root view entity ZI_LEAVE_REQUEST
+
+  as select from zleave_req
+{
+  key leave_id as LeaveId,
+
+      @EndUserText.label: 'Employee ID'
+      employee_id as EmployeeId,
+
+      @EndUserText.label: 'Employee Name'
+      employee_name as EmployeeName,
+
+      @EndUserText.label: 'Leave Type'
+      leave_type as LeaveType,
+
+      @EndUserText.label: 'Start Date'
+      start_date as StartDate,
+
+      @EndUserText.label: 'End Date'
+      end_date as EndDate,
+
+      @EndUserText.label: 'Reason'
+      reason as Reason,
+
+      @EndUserText.label: 'Status'
+      status as Status,
+      cast(
+  case
+    when status = 'APPROVED' then 3
+    when status = 'PENDING'  then 2
+    when status = 'REJECTED' then 1
+    else 0
+  end
+  as abap.int1
+) as StatusCriticality,
+
+      @EndUserText.label: 'Created By'
+      @Semantics.user.createdBy: true
+      created_by as CreatedBy,
+
+      @EndUserText.label: 'Created At'
+      @Semantics.systemDateTime.createdAt: true
+      created_at as CreatedAt,
+
+      @EndUserText.label: 'Last Changed By'
+      @Semantics.user.lastChangedBy: true
+      last_changed_by as LastChangedBy,
+
+      @EndUserText.label: 'Last Changed At'
+      @Semantics.systemDateTime.lastChangedAt: true
+      last_changed_at as LastChangedAt,
+
+      @EndUserText.label: 'Local Last Changed At'
+      @Semantics.systemDateTime.localInstanceLastChangedAt: true
+      local_last_changed_at as LocalLastChangedAt
+}

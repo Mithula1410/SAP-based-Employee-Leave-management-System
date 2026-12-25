@@ -1,0 +1,192 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+  typeName: 'Leave Request',
+  typeNamePlural: 'Leave Requests',
+  title: {
+    type: #STANDARD,
+    value: 'EmployeeName'
+  },
+  description: {
+    type: #STANDARD,
+    value: 'EmployeeId'
+  }
+}
+
+annotate entity ZI_LEAVE_REQUEST with
+{
+  @UI.facet: [
+    {
+      id: 'GeneralInformation',
+      label: 'Leave Request Details',
+      type: #IDENTIFICATION_REFERENCE,
+      position: 10
+    }
+  ]
+
+  @UI: {
+    lineItem: [
+      {
+        position: 10,
+        label: 'Employee ID'
+      }
+    ],
+    identification: [
+      {
+        position: 10,
+        label: 'Employee ID'
+      }
+    ],
+    selectionField: [
+      {
+        position: 10
+      }
+    ]
+  }
+  EmployeeId;
+
+  @UI: {
+    lineItem: [
+      {
+        position: 20,
+        label: 'Employee Name'
+      }
+    ],
+    identification: [
+      {
+        position: 20,
+        label: 'Employee Name'
+      }
+    ],
+    selectionField: [
+      {
+        position: 20
+      }
+    ]
+  }
+  EmployeeName;
+
+  @UI: {
+    lineItem: [
+      {
+        position: 30,
+        label: 'Leave Type'
+      }
+    ],
+    identification: [
+      {
+        position: 30,
+        label: 'Leave Type'
+      }
+    ],
+    selectionField: [
+      {
+        position: 30
+      }
+    ]
+  }
+  LeaveType;
+
+  @UI: {
+    lineItem: [
+      {
+        position: 40,
+        label: 'Start Date'
+      }
+    ],
+    identification: [
+      {
+        position: 40,
+        label: 'Start Date'
+      }
+    ],
+    selectionField: [
+      {
+        position: 40
+      }
+    ]
+  }
+  StartDate;
+
+  @UI: {
+    lineItem: [
+      {
+        position: 50,
+        label: 'End Date'
+      }
+    ],
+    identification: [
+      {
+        position: 50,
+        label: 'End Date'
+      }
+    ],
+    selectionField: [
+      {
+        position: 50
+      }
+    ]
+  }
+  EndDate;
+
+  @UI.identification: [{ position: 60 }]
+  Reason;
+
+  @UI: {
+    lineItem: [
+      {
+        position: 70,
+        label: 'Status',
+        criticality: 'StatusCriticality'
+      },
+      { position: 80, type: #FOR_ACTION, dataAction: 'approve', label: 'Approve' },
+      { position: 90, type: #FOR_ACTION, dataAction: 'reject', label: 'Reject' }
+    ],
+    identification: [
+      {
+        position: 70,
+        label: 'Status',
+        criticality: 'StatusCriticality'
+      },
+      {
+        position: 80,
+        type: #FOR_ACTION,
+        dataAction: 'approve',
+        label: 'Approve'
+      },
+      {
+        position: 90,
+        type: #FOR_ACTION,
+        dataAction: 'reject',
+        label: 'Reject'
+      }
+    ],
+    selectionField: [
+      {
+        position: 60
+      }
+    ]
+  }
+  Status;
+
+  @UI.hidden: true
+  statuscriticality;
+
+  @UI.identification: [{ position: 100 }]
+  CreatedBy;
+
+  @UI.identification: [{ position: 110 }]
+  CreatedAt;
+
+  @UI.identification: [{ position: 120 }]
+  LastChangedBy;
+
+  @UI.identification: [{ position: 130 }]
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  LeaveId;
+}

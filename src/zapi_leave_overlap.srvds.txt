@@ -1,0 +1,4 @@
+@EndUserText.label: 'Leave overlap verification'
+define service ZAPI_LEAVE_OVERLAP {
+  expose ZI_LEAVE_OVERLAP as ApprovedAbsences;
+}

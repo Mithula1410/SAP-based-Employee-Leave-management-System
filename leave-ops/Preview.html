@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="local-demo">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit · Leave Operations</title>
+<style>*{box-sizing:border-box}
+#sapLink{color:#5043bb;font-weight:600;text-decoration:none;padding:6px;font-size:13px}#sapLink:hover{text-decoration:underline}
+@media(max-width:390px){#updates{display:none}}
+:root{--ink:#192239;--muted:#617089;--line:#e1e6ef;--violet:#5446cf;--rail:216px;--mint:#10917b}
+body{margin:0;background:#f6f7fb;color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,2.3vw,34px);letter-spacing:-1px;line-height:1.25}h2{font-size:17px;letter-spacing:-.35px}h3{font-size:14px;margin:24px 0 10px}
+p,small,footer,.muted{color:var(--muted)}small,.muted,footer{font-size:12px}button,input,select,textarea{font:inherit;font-size:13px;line-height:1.45;color:inherit;background:#fff;border:1px solid #dce1eb;padding:9px 12px;border-radius:9px;max-width:100%}
+button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;transition:background .18s,transform .18s,box-shadow .18s}
+button:hover{background:#f3f4fd;transform:translateY(-1px)}button:active{transform:scale(.97)}:focus-visible{outline:3px solid #9688fa;outline-offset:2px}button:disabled{opacity:.55;cursor:wait}
+.primary{background:var(--violet);color:white;border-color:var(--violet);box-shadow:0 3px 7px #5346ce28}.primary:hover{background:#4538b7;box-shadow:0 6px 15px #5144c83b}
+.bar,.trail,.system,.legend,.legend span,.person,.search,.event,.brand{display:flex;align-items:center;gap:10px}.bar{justify-content:space-between;flex-wrap:wrap}
+[data-icon]{display:inline-flex;align-items:center;justify-content:center}[data-icon] svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+aside{position:fixed;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;padding:0 15px 22px;background:linear-gradient(165deg,#19223e,#10182e 80%);color:#e8ebfb;z-index:3;overflow:auto}
+.brand{padding:21px 10px 36px;font-size:25px;letter-spacing:-1px;font-weight:700;color:white}.brand svg{width:35px;height:35px}
+.navlabel{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#98a6c4;margin:0 14px 10px}
+aside button{background:transparent;width:100%;justify-content:flex-start;color:#bdc9e1;font-weight:500;font-size:14px;gap:13px;border:none;padding:13px 14px;margin-bottom:4px}
+aside button:hover{background:#ffffff12;color:white}aside [aria-current]{background:#554bcc;color:white;box-shadow:0 4px 16px #0c112633}#badge{margin-left:auto;background:#ffffff1f;color:white;border-radius:6px;padding:1px 7px;font-size:12px}
+.bottom{margin-top:auto;padding-top:32px}.system{padding:18px 8px 0;border-top:1px solid #ffffff21;font-weight:600;font-size:13px}.system small{display:block;color:#abbad6;font-weight:400;margin-top:4px;line-height:1.55}.system [data-icon]{color:#77e2d4}
+.workspace{margin-left:var(--rail)}header{background:#fff;border-bottom:1px solid var(--line);padding:14px 3.2%;min-height:70px}
+.trail{font-size:13px;color:var(--muted)}.trail b{color:var(--ink);font-weight:600}.divider{color:#b1b9ca}.tools{gap:5px}.tools button{border:0;color:#465677;padding:9px}
+.avatar{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:#5841b9;background:#eae6ff;flex:none}
+#avatar{margin:0 5px 0 12px;background:#dcf2f1;color:#176860;width:38px;height:38px}.identity small{display:block}.identity select{padding:0 2px 0 0;border:none;font-weight:600;font-size:14px}
+main{max-width:1540px;padding:28px 3.2% 22px;margin:auto}.top{margin-bottom:22px}.top p{margin-top:5px}.actions{justify-content:flex-start}#content{display:grid;gap:19px;grid-template-columns:minmax(0,1fr)}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+article,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 4px #16254c04}
+article{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;padding:17px 19px;animation:rise .42s both;transition:box-shadow .2s,transform .2s}
+article:nth-child(2){animation-delay:.05s}article:nth-child(3){animation-delay:.1s}article:nth-child(4){animation-delay:.15s}
+article b{font-size:31px;letter-spacing:-1px;line-height:1.2;font-variant-numeric:tabular-nums}
+article .label{color:#59657d;font-weight:500;font-size:13px}article [data-icon]{grid-area:1/2/3/3;width:40px;height:40px;border-radius:12px;color:#5947c8;background:#efedff}
+article [data-icon] svg{width:21px;height:21px}article:nth-child(2) [data-icon]{color:#b5660d;background:#fff3de}article:nth-child(3) [data-icon]{color:#10826b;background:#dff7ee}article:nth-child(4) [data-icon]{color:#2769ba;background:#e5f1ff}
+article[role=button]{cursor:pointer}article[role=button]:hover{box-shadow:0 5px 18px #24346212;border-color:#bdb9ee}
+#visuals{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr);gap:18px}#visuals.single{grid-template-columns:minmax(0,1fr)}
+.panel{overflow:hidden;min-width:0}.panel>.bar{padding:17px 21px}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:13px}
+td,th{padding:12px 19px;border-top:1px solid #eef0f5}th{background:#f9fafd;color:#64728b;font-size:12px;font-weight:600}
+tbody tr{transition:background .2s}tbody tr:hover{background:#fafaff}td:first-child{font-weight:600}.person{gap:9px}
+td button{color:var(--violet);font-size:12px;padding:6px 13px;border-color:#dedbf8}.review{background:#f2f0ff;border-color:transparent}
+em{display:inline-flex;align-items:center;gap:6px;line-height:1.4;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600;font-style:normal}
+td em:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.Approved{background:#e1f7ef;color:#08745f}.Pending{background:#fff3d9;color:#945604}.Rejected,#error{background:#ffe9ec;color:#b22948}.Withdrawn{background:#edf0f6;color:#526078}
+.warning{background:#fff4df;color:#92540b}.flag{color:#b56b0c;margin-left:8px;vertical-align:middle}
+.pager{gap:8px}.pager button{padding:1px 9px;font-size:18px}.pager b{font-size:12px;font-weight:600}
+#calendar{table-layout:fixed;min-width:450px}#calendar td,#calendar th{text-align:center;padding:7px 2px;font-size:12px}
+#calendar td:first-child,#calendar th:first-child{text-align:left;width:30%;padding-left:19px}#calendar .avatar{width:27px;height:27px;font-size:10px}
+#calendar td:not(:first-child){border-left:1px dashed #ecedf4;color:#b1bbcc}
+#calendar button{justify-content:flex-start;padding:5px 10px;border:none;border-radius:6px;width:100%;min-height:27px;overflow:hidden;font-size:11px}
+#calendar .Pending{background:repeating-linear-gradient(125deg,#fff3da 0 5px,#ffedc6 5px 9px);color:#864b02}
+#calendar .Approved{background:#c8f1e6;color:#05634c}
+.legend{padding:13px 20px;font-size:12px;color:var(--muted);gap:16px;border-top:1px solid #f1f2f6}.legend span{gap:6px}i{background:#19ac90;width:9px;height:9px;border-radius:3px;display:inline-block}i.hold{background:#f5af45}#today{margin-left:auto;font-size:12px;background:none;padding:3px;border:0;color:var(--violet)}
+#distribution{display:flex;flex-direction:column}#breakdown{display:flex;justify-content:space-evenly;align-items:center;flex:1;padding:10px 18px 26px;gap:16px}
+.ring{position:relative;width:46%;max-width:175px;min-width:112px;aspect-ratio:1;display:grid;place-items:center}.ring svg{width:100%;transform:rotate(-90deg)}.ring circle{animation:draw .85s ease-out both}.ring div{position:absolute;text-align:center;color:var(--muted);font-size:12px}.ring b{display:block;color:var(--ink);font-size:28px;line-height:1.2}
+.key{flex:1;max-width:185px}.key button{width:100%;border:0;color:#47566f;justify-content:flex-start;font-size:12px;padding:8px 4px;font-weight:500}.key b{margin-left:auto;color:var(--ink)}i.Pending{background:#f6b349}i.Approved{background:#18ac91}i.Rejected{background:#ec7488}i.Withdrawn{background:#b4bfd3}
+.search{position:relative}.search input{padding-left:35px;width:195px}.search [data-icon]{position:absolute;left:11px;color:var(--muted)}.filters input,.filters select{padding-block:7px}.filters{gap:8px}
+#feed .event{padding:17px 22px;text-align:left;border-radius:0;border:none;border-top:1px solid var(--line);width:100%;justify-content:flex-start;gap:15px}.event time{margin-left:auto;font-weight:400;color:var(--muted);font-size:12px}.event small{display:block;font-weight:400;white-space:normal;overflow-wrap:anywhere}.event div{min-width:0}#feed>p{padding:20px}
+footer{padding-top:20px}#notice:not(:empty){position:fixed;z-index:5;bottom:22px;right:24px;background:#182343;color:white;padding:13px 22px;border-radius:10px;box-shadow:0 8px 28px #0a193d33;max-width:90vw;animation:rise .25s both}
+dialog{margin:0 0 0 auto;border:0;inset:0;width:min(480px,100%);max-width:100%;height:100dvh;max-height:100dvh;padding:0;color:var(--ink);box-shadow:-14px 0 65px #14234521}
+dialog[open]{animation:slide .32s cubic-bezier(.19,.8,.3,1)}dialog::backdrop{background:#11193270;backdrop-filter:blur(3px);animation:fade .25s}
+form{padding:23px 26px}form>.bar:first-child{padding-bottom:16px;border-bottom:1px solid var(--line)}#close{border:0;font-size:24px;line-height:1}
+dialog label{font-weight:600;display:block;margin:17px 0}dialog input,dialog select,dialog textarea{display:block;width:100%;font-weight:400;margin-top:6px}
+textarea{min-height:88px;resize:vertical}.dates{display:grid;grid-template-columns:1fr 1fr;gap:15px}#details{overflow-wrap:anywhere}#details p{margin:12px 0}#details section{padding:0 0 12px 16px;border-left:2px solid #dedafc;position:relative}
+#details section:before{content:"";position:absolute;top:5px;left:-5px;width:8px;height:8px;border-radius:50%;background:var(--violet)}
+#details section p{margin:4px 0;font-size:13px}#details section p:first-of-type{font-size:12px}#details .Approved,#details .warning,#error:not(:empty){padding:10px 12px;border-radius:9px}#actions{padding:16px 0 0;border-top:1px solid var(--line)}#error:not(:empty){margin-bottom:12px}
+.animate{animation:rise .28s ease-out}#calendar tbody{animation:fade .28s}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+@keyframes draw{from{stroke-dasharray:0 100}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:1200px){:root{--rail:184px}#visuals{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)}#cards{gap:10px}article{padding:14px}article [data-icon]{width:32px;height:32px}#breakdown{padding-inline:12px;gap:9px}}
+@media(max-width:1080px){:root{--rail:0px}aside{width:auto;position:static;display:flex;flex-direction:row;align-items:center;padding:0 3%;gap:18px}.brand{padding:13px 0;font-size:21px}.brand svg{width:29px;height:29px}.navlabel,.system{display:none}nav{display:flex}aside button{margin:0;gap:6px;padding:10px}#badge{display:none}.bottom{margin:0 0 0 auto;padding:0}header{min-height:55px;padding-block:9px}}
+@media(max-width:840px){#visuals{grid-template-columns:minmax(0,1fr)}#cards{grid-template-columns:1fr 1fr}#breakdown{justify-content:center;gap:35px}.ring{max-width:145px}.bottom{display:none}.top{align-items:flex-start;gap:16px}.filters{justify-content:flex-start}}
+@media(max-width:660px){aside{display:block;padding:8px}.brand{display:none}nav{justify-content:space-around}nav button{flex-direction:column;font-size:11px;gap:4px;padding:7px 4px}.trail{font-size:0;gap:0}.trail [data-icon]{display:none}.trail b{font-size:13px}main{padding:18px 13px}.panel>.bar{padding:14px}.top{margin-bottom:15px}article{padding:12px}article .label{font-size:12px}article [data-icon]{width:25px;height:25px;align-self:end}article [data-icon] svg{width:16px}article b{font-size:25px}#content{gap:13px}.search,.search input{width:100%}.filters{width:100%}.filters select{flex:1;padding-inline:7px}.actions{gap:7px}.actions button{padding:8px 10px}#yearLabel{font-size:0}#year{padding-inline:5px}#feed .event{flex-wrap:wrap}.event time{margin:0}.event div{width:75%}form{padding:17px}#breakdown{gap:20px}.tools{gap:2px}#avatar{margin-left:5px}#calendar td:first-child,#calendar th:first-child{padding-left:9px}}
+#smallMode{display:none}
+@media(max-width:1080px){#smallMode{display:block;margin-bottom:6px}}
+@media(max-width:480px){.dates{grid-template-columns:minmax(0,1fr);gap:0}.dates label{margin:8px 0}.trail{display:none}header.bar{justify-content:flex-end}.actions button{font-size:12px}.identity small{font-size:11px}aside{padding:6px}#calendar th:first-child,#calendar td:first-child{width:32%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important}}</style>
+</head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" stroke="#9388ff" fill="none" stroke-width="7"/><ellipse cx="20" cy="20" rx="21" ry="7" transform="rotate(-40 20 20)" stroke="#6ee5d3" fill="none" stroke-width="3"/></svg>Orbit</div>
+<div class="navlabel">Workspace</div>
+<nav aria-label="Workspace">
+<button data-page="Overview" aria-current="page"><span data-icon="grid"></span>Overview</button>
+<button data-page="Requests"><span data-icon="inbox"></span>Requests <span id="badge"></span></button>
+<button data-page="Calendar"><span data-icon="calendar"></span>Calendar</button>
+<button data-page="Activity"><span data-icon="activity"></span>Activity</button>
+</nav>
+<div class="bottom">
+<button id="reset" hidden><span data-icon="refresh"></span>Reset demo</button>
+<div class="system"><span data-icon="layers"></span><div>Leave Operations<small id="mode"></small></div></div>
+</div>
+</aside>
+<div class="workspace">
+<header class="bar"><div class="trail"><span data-icon="layers"></span> People <span class="divider">/</span> <b id="crumb">Overview</b></div>
+<div class="bar tools">
+<a id="sapLink" hidden href="/worklist/index.html">SAPUI5</a>
+<button id="refresh" title="Refresh records" aria-label="Refresh records"><span data-icon="refresh"></span></button>
+<button id="updates" title="View activity" aria-label="View activity"><span data-icon="bell"></span></button>
+<div class="avatar" id="avatar"></div><div class="identity"><label hidden id="identity"><select id="user" aria-label="Demo identity"></select></label><b id="account"></b><small id="context"></small></div></div></header>
+<main>
+<div class="bar top"><div><h1 id="title">Leave overview</h1><p id="summary"></p></div>
+<div class="bar actions"><label id="yearLabel" hidden>Year <select id="year"></select></label><button id="export"><span data-icon="download"></span>Export CSV</button><button class="primary" id="review" hidden><span data-icon="check"></span>Review next</button><button class="primary" hidden id="new"><span data-icon="plus"></span>Request leave</button></div></div>
+<p id="notice" role="status"></p>
+<div id="content">
+<section id="cards" aria-label="Leave metrics"></section>
+<div id="visuals">
+<section class="panel" id="schedule"><div class="bar"><h2 id="calendarTitle">Team calendar</h2><div class="bar pager"><button id="prev" aria-label="Previous week">‹</button><b id="week"></b><button id="next" aria-label="Next week">›</button></div></div>
+<div class="scroll"><table id="calendar"></table></div>
+<div class="legend"><span><i></i>Approved</span><span><i class="hold"></i>Pending</span><button id="today">This week</button></div>
+</section>
+<section class="panel" id="distribution"><div class="bar"><h2>Request status</h2><span class="muted">All dates</span></div><div id="breakdown"></div></section>
+</div>
+<section class="panel" id="register"><div class="bar"><h2 id="listTitle">Requests</h2><div class="bar filters"><label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search requests" aria-label="Search employee or leave type"></label><select id="filter" aria-label="Status"><option>All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Withdrawn</option><option>Coverage conflicts</option></select><select id="sort" aria-label="Sort requests"><option>Priority</option><option>Start date</option><option>Most days</option><option>Employee</option></select></div></div>
+<div class="scroll"><table><thead><tr><th>Employee</th><th>Leave type</th><th>Dates</th><th>Days</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel" id="history" hidden><div class="bar"><h2>Recent activity</h2><select id="eventFilter" aria-label="Filter activity"><option>All activity</option><option>Messages</option><option>Decisions</option><option>Edits</option></select></div><div id="feed"></div></section>
+</div>
+<footer><span id="smallMode"></span>Workdays exclude weekends. Annual and personal leave share one allowance.</footer>
+</main></div>
+<dialog id="editor" aria-labelledby="dialogTitle"><form id="form"><div class="bar"><h2 id="dialogTitle">Request leave</h2><button type="button" id="close" aria-label="Close">×</button></div>
+<div id="fields"><label>Leave type<select name="kind"><option>Annual</option><option>Personal</option></select></label>
+<div class="dates"><label>From<input type="date" name="startsOn" required></label><label>Through<input type="date" name="endsOn" required></label></div>
+<p id="estimate"></p><label>Reason (optional)<textarea name="reason" maxlength="240"></textarea></label></div>
+<div id="details"></div><label id="noteLabel"><span id="noteTitle">Message or decision note</span><textarea name="note" maxlength="240" placeholder="Write a message"></textarea></label>
+<p role="alert" id="error"></p><div id="actions" class="bar"></div></form></dialog>
+<script>(function(){'use strict';
+const randomUUID = () => crypto.randomUUID();
+
+class Problem extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+function check(value, message, status = 400) {
+  if (!value) throw new Problem(status, message);
+}
+function clean(value, limit = 240) {
+  check(typeof value === 'string' && value.trim().length <= limit, 'Check the text and its length.');
+  return value.trim();
+}
+function daysBetween(start, end) {
+  for (const value of [start, end]) {
+    check(typeof value === 'string' && /^20\d\d-\d\d-\d\d$/.test(value)
+      && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value,
+      'Choose valid dates between 2000 and 2099.');
+  }
+  check(start <= end, 'End date must be on or after the start date.');
+  check(start.slice(0,4) === end.slice(0,4), 'Split requests that span two calendar years.');
+  const days = [];
+  for (let t = Date.parse(start); t <= Date.parse(end); t += 86400000) {
+    const date = new Date(t);
+    if (![0,6].includes(date.getUTCDay())) days.push(date.toISOString().slice(0,10));
+  }
+  check(days.length, 'Select at least one weekday.');
+  return days;
+}
+const active = r => ['Pending','Approved'].includes(r.status);
+const visible = (actor, row) => row.owner === actor.ID || (actor.manager && row.reviewer === actor.ID);
+function balance(person, rows, year) {
+  const own = rows.filter(r => r.owner === person.ID && r.startsOn.startsWith(year + '-'));
+  const total = state => own.filter(r => r.status === state).reduce((sum,r) => sum+r.units,0);
+  const used = total('Approved'), held = total('Pending');
+  return {year,used,held,available:person.allowance-used-held};
+}
+function coverage(row, rows) {
+  const others = rows.filter(r => r.ID !== row.ID && r.team === row.team && r.status === 'Approved');
+  return daysBetween(row.startsOn,row.endsOn).filter(day =>
+    others.some(r => r.startsOn <= day && day <= r.endsOn));
+}
+function change(actor, rows, action, input, now = new Date()) {
+  const today = now.toISOString().slice(0,10);
+  let row, note = '';
+  let previous;
+  if(action !== 'submit') {
+    check(['approve','reject','withdraw','revise','comment'].includes(action),'Unknown action.');
+    previous=rows.find(r=>r.ID===input.ID && visible(actor,r));
+    check(previous,'Request not found.',404);
+    const owner=previous.owner===actor.ID;
+    check(action==='comment' || (['withdraw','revise'].includes(action) ? owner :
+      !owner && actor.manager && previous.reviewer===actor.ID),'This action requires a different user.',403);
+    check(previous.status==='Pending' && previous.revision===input.revision,
+      'This request changed. Refresh before continuing.',409);
+  }
+  if (action === 'submit' || action === 'revise') {
+    const otherRows=previous?rows.filter(r=>r.ID!==previous.ID):rows;
+    const {kind,startsOn,endsOn} = input;
+    check(['Annual','Personal'].includes(kind), 'Choose annual or personal leave.');
+    const units = daysBetween(startsOn,endsOn).length;
+    check(startsOn >= today, 'Requests cannot start in the past.');
+    check(actor.reviewer && actor.reviewer !== actor.ID, 'No independent reviewer is assigned.', 403);
+    check(!otherRows.some(r => active(r) && r.owner === actor.ID &&
+      r.startsOn <= endsOn && r.endsOn >= startsOn), 'Dates overlap an active request.',409);
+    check(balance(actor,otherRows,startsOn.slice(0,4)).available >= units, 'Insufficient available days.',409);
+    row = {ID:randomUUID(), team:actor.team, owner:actor.ID, employee:actor.displayName,
+      reviewer:actor.reviewer, kind, startsOn, endsOn, units, reason:clean(input.reason ?? ''),
+      status:'Pending', revision:1};
+    if(previous) {
+      check(previous.reviewer===actor.reviewer && previous.team===actor.team,'Assignment changed. Withdraw and submit again.',409);
+      check(['kind','startsOn','endsOn','reason'].some(field=>previous[field]!==row[field]),'No changes to save.');
+      row.ID=previous.ID;
+      row.revision=previous.revision+1;
+      note='Previous request · '+previous.kind+' · '+previous.startsOn+' to '+previous.endsOn;
+    }
+  } else if(action==='comment') {
+    note=clean(input.note??'');
+    check(note,'Write a message before sending.');
+    row={...previous,revision:previous.revision+1};
+  } else {
+    note = clean(input.note ?? '');
+    if (action === 'reject') check(note, 'Give the employee a reason for rejection.');
+    if (action === 'approve' && coverage(previous,rows).length)
+      check(note, 'Add a coverage plan for overlapping approved absences.');
+    row = {...previous,status:{approve:'Approved',reject:'Rejected',withdraw:'Withdrawn'}[action],
+      revision:previous.revision+1};
+  }
+  const event = {ID:randomUUID(),requestID:row.ID,owner:row.owner,reviewer:row.reviewer,
+    actor:actor.ID,occurredAt:now.toISOString(),state:row.status,operation:action,note,revision:row.revision};
+  return {row,event};
+}
+'use strict';
+
+
+function key(value,max) {
+  check(typeof value==='string' && value.length<=max && /^[A-Za-z0-9_-]+$/.test(value),
+    'Unexpected assignment identifier.',502);
+  return value;
+}
+function collection(name,fields,filter) {
+  return '/'+name+'?$select='+fields+'&$filter='+encodeURIComponent(filter)+'&$top=2';
+}
+function validateInput(row,personnel) {
+  daysBetween(row.startsOn,row.endsOn);
+  check(typeof personnel==='string' && /^\d{8}$/.test(personnel),
+    'Employee needs an eight-digit ERP personnel number.',409);
+}
+function assignmentPath(row,personnel) {
+  validateInput(row,personnel);
+  return collection('ZLO_Assignment','PersonnelNumber,ControllingArea,CostCenter',
+    "PersonnelNumber eq '"+personnel+"' and ValidFrom le datetime'"+row.startsOn+
+    "T00:00:00' and ValidTo ge datetime'"+row.endsOn+"T00:00:00'");
+}
+function centerPath(row,assignment) {
+  const area=key(assignment.ControllingArea,4), center=key(assignment.CostCenter,10);
+  return collection('A_CostCenter','ControllingArea,CostCenter',
+    "ControllingArea eq '"+area+"' and CostCenter eq '"+center+
+    "' and ValidityStartDate le datetime'"+row.startsOn+"T00:00:00' and ValidityEndDate ge datetime'"+row.endsOn+"T00:00:00'");
+}
+function overlapPath(row,personnel) {
+  validateInput(row,personnel);
+  return collection('ApprovedAbsences','LeaveId',
+    "EmployeeId eq '"+personnel+"' and StartDate le "+row.endsOn+" and EndDate ge "+row.startsOn);
+}
+function one(response,message) {
+  const rows=response?.d?.results;
+  check(Array.isArray(rows),'Invalid OData V2 response.',502);
+  check(rows.length===1 && !response.d.__next && rows[0],message,409);
+  return rows[0];
+}
+async function verify(row,personnel,get) {
+  async function read(destination,path) {
+    try {return await get(destination,path)}
+    catch {throw new Problem(503,destination+' unavailable. Approval was not saved.')}
+  }
+  const assignment=one(await read('LEAVE_ERP',assignmentPath(row,personnel)),
+    'Expected one ERP assignment covering the full absence.');
+  check(assignment.PersonnelNumber===personnel,'ERP employee mismatch.',502);
+  const center=one(await read('LEAVE_S4',centerPath(row,assignment)),
+    'Cost center is not valid for the full absence.');
+  check(center.ControllingArea===assignment.ControllingArea && center.CostCenter===assignment.CostCenter,
+    'S/4HANA returned a different cost center.',502);
+  const result=await read('LEAVE_RAP',overlapPath(row,personnel));
+  check(Array.isArray(result?.value) && !result['@odata.nextLink'],'Incomplete RAP response.',502);
+  check(!result.value.length,'RAP already has an approved absence in this period.',409);
+  return 'ERP assignment valid · S/4HANA center valid · RAP clear';
+}
+'use strict';
+// Only for explicitly selected simulations. No fallback on remote errors.
+function simulatedRead(personnel) {
+  const center={ControllingArea:'1000',CostCenter:'0000004711'};
+  return destination=>{
+    switch(destination) {
+      case 'LEAVE_ERP': return {d:{results:[{PersonnelNumber:personnel,...center}]}};
+      case 'LEAVE_S4': return {d:{results:[center]}};
+      case 'LEAVE_RAP': return {value:[]};
+      default: throw Error('Unknown destination');
+    }
+  };
+}
+
+const actors=[{"ID":"maya","displayName":"Maya Sen","manager":false,"team":"Product","reviewer":"arjun","allowance":20},{"ID":"arjun","displayName":"Arjun Rao","manager":true,"team":"Product","reviewer":"","allowance":20},{"ID":"nina","displayName":"Nina Kapoor","manager":false,"team":"Product","reviewer":"arjun","allowance":20},{"ID":"dev","displayName":"Dev Iyer","manager":false,"team":"Product","reviewer":"arjun","allowance":20},{"ID":"leah","displayName":"Leah Roy","manager":false,"team":"Product","reviewer":"arjun","allowance":20},{"ID":"omar","displayName":"Omar Ali","manager":false,"team":"Product","reviewer":"arjun","allowance":20}];
+function seed(save) {
+  const now = new Date();
+  const monday = new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+8));
+  monday.setUTCDate(monday.getUTCDate() + (8-monday.getUTCDay())%7);
+  if (monday.getUTCMonth()===11 && monday.getUTCDate()>10) {
+    monday.setUTCFullYear(monday.getUTCFullYear()+1,0,1);
+    monday.setUTCDate(monday.getUTCDate()+(8-monday.getUTCDay())%7);
+  }
+  const day = offset => new Date(+monday+offset*86400000).toISOString().slice(0,10);
+  const data = [
+    [2,1,3,'Annual','Family holiday','approve','Handover confirmed.'],
+    [0,0,2,'Annual','Visiting family'],
+    [3,4,4,'Personal','Appointment'],
+    [4,7,8,'Annual','Travel'],
+    [5,9,10,'Annual','Short break','approve','Release work covered.'],
+    [0,14,15,'Personal','Personal commitments','reject','Please reschedule after the release.']
+  ];
+  for(const [index,start,end,kind,reason,action,note] of data) {
+    const row=save(actors[index],'submit',{kind,reason,startsOn:day(start),endsOn:day(end)});
+    if(action) save(actors[1],action,{ID:row.ID,revision:1,note});
+  }
+}
+let rows=[], history=[];
+function save(actor,action,data,receipt) {
+  const {row,event}=change(actor,rows,action,data);
+  if(receipt)row.verification=event.verification=receipt;
+  rows=rows.filter(r=>r.ID!==row.ID).concat(row); history.push(event);return row;
+}
+function reset(){rows=[];history=[];seed(save)}
+reset();
+const fetch=async(path,options={})=>{
+  const actor=actors.find(a=>a.ID===options.headers['x-demo-user']);
+  const result=value=>({ok:true,json:async()=>value});
+  if(path==='/demo')return result({users:actors.slice(0,2)});
+  if(path==='/api')return result({profile:actor,requests:rows.filter(r=>visible(actor,r)),events:history.filter(e=>visible(actor,e))});
+  if(path==='/api/reset'){reset();return result({})}
+  const action=path.split('/').pop(),input=JSON.parse(options.body);
+  let receipt;
+  if(action==='approve') {
+    const {row}=change(actor,rows,action,input);
+    receipt='Simulation · '+await verify(row,'00001001',simulatedRead('00001001'));
+  }
+  return result(save(actor,action,input,receipt));
+};
+(function(fetch){'use strict';
+const $ = id => document.getElementById(id);
+const form = $('form'), fields = form.elements;
+let demo = false, profile, requests = [], events = [], selected, monday, loading = false;
+const base = '/odata/v4/leave/';
+const iso = d => d.toISOString().slice(0,10);
+const shift = (day,n) => iso(new Date(Date.parse(day)+86400000*n));
+const date = day => new Date(day).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const range = r => date(r.startsOn)+' – '+date(r.endsOn)+' '+r.endsOn.slice(0,4);
+const active = r => ['Pending','Approved'].includes(r.status);
+function node(parent,tag,text,cls='') {
+  const el=document.createElement(tag);
+  el.textContent=text;el.className=cls;parent.append(el);
+  return el;
+}
+const icons={
+ grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ inbox:'M3 13l3-9h12l3 9v7H3z M3 13h5l2 3h4l2-3h5',
+ calendar:'M4 5h16v16H4z M8 3v4m8-4v4M4 10h16M8 14h2m4 0h2M8 17h2',
+ activity:'M2 12h5l3-8 4 16 3-8h5',
+ refresh:'M20 10a8 8 0 1 0-1 7 M20 4v6h-6',
+ layers:'M12 3l10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5',
+ bell:'M4 17h16l-2-3V9a6 6 0 0 0-12 0v5z M10 20q2 3 4 0',
+ download:'M12 3v12l-5-5m5 5 5-5M4 15v5h16v-5',
+ plus:'M5 12h14M12 5v14',check:'M4 12l5 5L20 6',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+ alert:'M10.4 4a1.8 1.8 0 0 1 3.2 0L22 19q0 2-2 2H4q-2 0-2-2z M12 10v4m0 3v.1',
+ done:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6'
+};
+function svgElement(parent,tag,attrs){
+  const item=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,val] of Object.entries(attrs))item.setAttribute(key,val);
+  parent.append(item);return item;
+}
+function icon(el,id){
+  el.dataset.icon=id;
+  const svg=svgElement(el,'svg',{viewBox:'0 0 24 24','aria-hidden':'true'});
+  svgElement(svg,'path',{d:icons[id]});
+}
+document.querySelectorAll('[data-icon]').forEach(el=>icon(el,el.dataset.icon));
+let page='Overview',editing=false,noticeTimer;
+function notify(text){
+  clearTimeout(noticeTimer);
+  $('notice').textContent=text;
+  if(text)noticeTimer=setTimeout(()=>$('notice').textContent='',4500);
+}
+function initials(name){return name.split(' ').map(s=>s[0]).join('').slice(0,2)}
+function person(parent,name){
+  const box=node(parent,'div','','person');
+  node(box,'span',initials(name),'avatar');node(box,'span',name);
+}
+const eventName=e=>e.operation==='comment'?'Message':e.operation==='revise'?'Edited':e.state==='Pending'?'Submitted':e.state;
+function timeline(){
+  const feed=$('feed');feed.replaceChildren();
+  const filter=$('eventFilter').value;
+  const byID=new Map(requests.map(r=>[r.ID,r]));
+  const latest=[...events].reverse().sort((a,b)=>b.occurredAt.localeCompare(a.occurredAt));
+  for(const e of latest){
+    const r=byID.get(e.requestID);
+    if(!r || (filter==='Messages'&&e.operation!=='comment') ||
+      (filter==='Decisions'&&!['Rejected','Approved'].includes(e.state)) ||
+      (filter==='Edits'&&e.operation!=='revise'))continue;
+    const button=node(feed,'button','','event');button.onclick=()=>openRequest(r);
+    node(button,'span',initials(r.employee),'avatar');
+    const text=node(button,'div',r.employee+' · '+eventName(e)+' by '+e.actor);
+    node(text,'small',e.note||r.kind+' leave');
+    node(button,'time',new Date(e.occurredAt).toLocaleString());
+  }
+  if(!feed.children.length)node(feed,'p','No activity for this filter.');
+}
+function navigate(target){
+  if(!profile || loading)return;
+  page=target;render();
+  $('content').classList.remove('animate');
+  void $('content').offsetWidth;
+  $('content').classList.add('animate');
+}
+function showStatus(status){
+  $('filter').value=status;$('search').value='';navigate('Requests');
+}
+function layout(){
+  const home=page==='Overview', schedule=page==='Calendar';
+  document.querySelectorAll('[data-page]').forEach(b=>{
+    if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  $('crumb').textContent=page;
+  $('title').textContent=home?(profile.manager?'Team overview':'My leave'):page;
+  $('summary').textContent=home?(profile.manager?'Review leave requests and plan coverage for your team.':'Check your balance and plan time away.'):
+    {Requests:'Search, sort and review leave requests.',Calendar:'Select a leave period to open the request.',Activity:'Decisions, messages and edits for your requests.'}[page];
+  $('cards').hidden=!home;$('visuals').hidden=!home&&!schedule;
+  $('visuals').classList.toggle('single',schedule);
+  $('distribution').hidden=!home;
+  $('schedule').hidden=false;
+  $('calendarTitle').textContent=profile.manager?'Team calendar':'My calendar';
+  $('register').hidden=!home && page!=='Requests';
+  $('history').hidden=page!=='Activity';
+  $('yearLabel').hidden=profile.manager||!home;
+  $('export').hidden=$('register').hidden;
+  $('review').hidden=!profile.manager;
+  const pending=requests.filter(r=>r.status==='Pending'&&r.reviewer===profile.ID);
+  $('review').disabled=!pending.length;
+  $('review').onclick=()=>{if(pending[0])openRequest(pending[0])};
+  $('badge').textContent=requests.filter(r=>r.status==='Pending').length;
+  $('filter').lastElementChild.hidden=!profile.manager;
+}
+function breakdown(){
+  const parent=$('breakdown');parent.replaceChildren();
+  const ring=node(parent,'div','','ring');
+  const svg=svgElement(ring,'svg',{viewBox:'0 0 120 120','aria-hidden':'true'});
+  const attrs={cx:60,cy:60,r:50,fill:'none','stroke-width':14,pathLength:100};
+  svgElement(svg,'circle',{...attrs,stroke:'#f0f2f7'});
+  const center=node(ring,'div','');node(center,'b',requests.length);node(center,'span','Requests');
+  let offset=0;
+  const key=node(parent,'div','', 'key');
+  for(const [state,color] of Object.entries({Pending:'#f6b349',Approved:'#18ac91',Rejected:'#ec7488',Withdrawn:'#b4bfd3'})){
+    const total=requests.filter(r=>r.status===state).length;
+    const share=100*total/(requests.length||1);
+    if(total)svgElement(svg,'circle',{...attrs,stroke:color,'stroke-dasharray':(share===100?100:share-Math.min(.8,share*.1))+' 100','stroke-dashoffset':-offset});
+    offset+=share;
+    const b=node(key,'button','');node(b,'i','',state);node(b,'span',state);node(b,'b',total);
+    b.onclick=()=>showStatus(state);
+  }
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+$('updates').onclick=()=>{$('eventFilter').selectedIndex=0;navigate('Activity')};
+$('eventFilter').onchange=timeline;
+$('today').onclick=()=>{const day=iso(new Date());monday=shift(day,-((new Date(day).getUTCDay()+6)%7));calendar()};
+$('sort').onchange=list;
+
+function weekdays(start,end) {
+  const days=[];
+  if(!start || !end || end<start || start.slice(0,4)!==end.slice(0,4)) return days;
+  for(let d=start;d<=end;d=shift(d,1)) if(new Date(d).getUTCDay()%6) days.push(d);
+  return days;
+}
+function conflict(r) {
+  return r.status==='Pending' && weekdays(r.startsOn,r.endsOn).some(day =>
+    requests.some(other=>other.team===r.team && other.status==='Approved' &&
+      other.startsOn<=day && other.endsOn>=day));
+}
+async function api(path,body) {
+  const headers={Accept:'application/json'};
+  if(demo) headers['x-demo-user']=$('user').value;
+  if(body) {
+    headers['Content-Type']='application/json';
+    if(!demo) {
+      const token=await fetch(base,{headers:{'x-csrf-token':'Fetch'}});
+      const value=token.headers.get('x-csrf-token');
+      if(value) headers['x-csrf-token']=value;
+    }
+  }
+  const response=await fetch(path,{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined});
+  const data=await response.json().catch(()=>null);
+  if(!response.ok || !data) throw Error(data?.error?.message || data?.error || 'Could not load the service. Check your sign-in.');
+  return data;
+}
+async function collection(name) {
+  let url=base+name, result=[];
+  while(url) {
+    const page=await api(url);
+    result.push(...page.value);
+    const next=page['@odata.nextLink'];
+    url=next?new URL(next,new URL(url,location.origin)).href:null;
+    if(url && new URL(url).origin!==location.origin) throw Error('Invalid page link.');
+  }
+  return result;
+}
+async function load(message='',focusDate) {
+  if(loading) return;
+  loading=true;
+  $('user').disabled=true;
+  clearTimeout(noticeTimer);
+  $('notice').textContent='Loading requests…';
+  try {
+    if(demo) ({profile,requests,events}=await api('/api'));
+    else [profile,requests,events]=await Promise.all([api(base+'profile()'),collection('Requests'),collection('Events')]);
+    requests.sort((a,b)=>Number(b.status==='Pending')-Number(a.status==='Pending')||a.startsOn.localeCompare(b.startsOn));
+    const first=focusDate||requests.find(r=>r.status==='Pending')?.startsOn||iso(new Date());
+    monday=shift(first,-((new Date(first).getUTCDay()+6)%7));
+    $('avatar').textContent=initials(profile.displayName);
+    $('sapLink').hidden=location.protocol==='file:'||(demo&&!profile.manager);
+    $('account').textContent=demo?'':profile.displayName;
+    $('context').textContent=profile.team+' · '+(profile.manager?'Manager':'Employee');
+
+    $('new').hidden=profile.manager;
+    $('content').hidden=false;
+    notify(message);
+    $('yearLabel').hidden=profile.manager;
+    const current=iso(new Date()).slice(0,4);
+    const years=new Set([current,String(Number(current)+1),...requests.map(r=>r.startsOn.slice(0,4))]);
+    const chosen=focusDate?.slice(0,4)||$('year').value||
+      requests.find(r=>active(r)&&r.endsOn>=iso(new Date()))?.startsOn.slice(0,4)||current;
+    $('year').replaceChildren();
+    for(const y of [...years].sort())node($('year'),'option',y).value=y;
+    $('year').value=years.has(chosen)?chosen:current;
+    render();
+  } catch(e) {
+    requests=[];events=[];profile=null;
+    for(const id of ['cards','rows','calendar','avatar','summary']) $(id).replaceChildren();
+    $('content').hidden=true;
+    $('account').textContent=$('context').textContent='';
+    $('review').hidden=true;
+    $('title').textContent='Leave Operations';
+    $('yearLabel').hidden=true;
+    $('export').hidden=true;
+    $('new').hidden=true;
+    $('notice').textContent=e.message;
+  } finally {loading=false;$('user').disabled=false}
+}
+function balance(year) {
+  const sum=status=>requests.filter(r=>r.owner===profile.ID&&r.startsOn.startsWith(year)&&r.status===status)
+    .reduce((n,r)=>n+r.units,0);
+  const used=sum('Approved'), held=sum('Pending');
+  return {used,held,free:profile.allowance-used-held};
+}
+function render() {
+  if(!profile) return;
+  const year=$('year').value;
+  const {used,held,free}=balance(year);
+  const count=state=>requests.filter(r=>r.status===state).length;
+  const cards=profile.manager?
+    [['Awaiting review',count('Pending')],['Coverage conflicts',requests.filter(conflict).length],
+     ['Approved requests',count('Approved')],['Total requests',requests.length]]:
+    [['Available · '+year,free],['Reserved days',held],['Approved days',used],['Yearly allowance',profile.allowance]];
+  $('cards').replaceChildren();
+  layout();
+  cards.forEach(([title,n],index)=>{
+    const card=node($('cards'),'article','');
+    node(card,'span',title,'label');
+    node(card,'b',n);
+    icon(node(card,'span',''),(profile.manager?['clock','alert','done','layers']:['calendar','clock','done','layers'])[index]);
+    if(profile.manager){
+      card.setAttribute('role','button');card.tabIndex=0;
+      card.onclick=()=>showStatus(['Pending','Coverage conflicts','Approved','All statuses'][index]);
+      card.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();card.click()}};
+    }
+  });
+  calendar(); list();breakdown();timeline();
+}
+function calendar() {
+  const table=$('calendar');table.replaceChildren();
+  if(!profile)return;
+  const days=Array.from({length:5},(_,i)=>shift(monday,i));
+  $('week').textContent=date(monday)+' – '+date(days[4])+' '+days[4].slice(0,4);
+  const head=node(node(table,'thead',''),'tr','');node(head,'th','Employee');
+  days.forEach((d,i)=>node(head,'th',['Mon','Tue','Wed','Thu','Fri'][i]+' '+d.slice(-2)));
+  const body=node(table,'tbody','');
+  const people=new Map(requests.filter(r=>active(r)&&r.startsOn<=days[4]&&r.endsOn>=monday).map(r=>[r.owner,r.employee]));
+  if(!people.size)node(node(body,'tr',''),'td','No planned absences this week.').colSpan=6;
+  for(const [owner,name] of people) {
+    const row=node(body,'tr','');person(node(row,'td',''),name);
+    for(let i=0;i<days.length;i++) {
+      const day=days[i];
+      const leave=requests.find(r=>r.owner===owner&&active(r)&&r.startsOn<=day&&day<=r.endsOn);
+      const cell=node(row,'td',leave?'':'·');
+      if(!leave)continue;
+      let span=1;
+      while(i+span<days.length&&days[i+span]<=leave.endsOn)span++;
+      cell.colSpan=span;i+=span-1;
+      const b=node(cell,'button',span>1?leave.kind+' · '+leave.status:leave.kind,leave.status);
+      b.title=name+' · '+leave.status+' · '+range(leave);
+      b.setAttribute('aria-label',b.title);
+      b.onclick=()=>openRequest(leave);
+    }
+  }
+}
+function filtered() {
+  const q=$('search').value.toLowerCase().trim();
+  const result=requests.filter(r=>(!$('filter').selectedIndex || r.status===$('filter').value ||
+    ($('filter').value==='Coverage conflicts'&&conflict(r))) && (r.employee+' '+r.kind).toLowerCase().includes(q));
+  const sort=$('sort').value;
+  if(sort==='Start date') result.sort((a,b)=>a.startsOn.localeCompare(b.startsOn));
+  if(sort==='Most days') result.sort((a,b)=>b.units-a.units);
+  if(sort==='Employee') result.sort((a,b)=>a.employee.localeCompare(b.employee));
+  return result;
+}
+function list() {
+  const matches=filtered(), body=$('rows');body.replaceChildren();
+  $('listTitle').textContent='Requests ('+matches.length+')';
+  if(!matches.length) node(node(body,'tr',''),'td','No matching requests.').colSpan=6;
+  for(const r of matches) {
+    const tr=node(body,'tr','');
+    person(node(tr,'td',''),r.employee);
+    for(const value of [r.kind,range(r),r.units])node(tr,'td',value);
+    const cell=node(tr,'td','');
+    node(cell,'em',r.status,r.status);
+    if(profile.manager && conflict(r)){
+      const flag=node(cell,'span','','flag');icon(flag,'alert');
+      flag.title='Coverage conflict';flag.setAttribute('aria-label','Coverage conflict');
+    }
+    const review=profile.manager&&r.status==='Pending';
+    node(node(tr,'td',''),'button',review?'Review':'View',review?'review':'').onclick=()=>openRequest(r);
+  }
+}
+function openRequest(r,edit=false) {
+  if(loading || !profile)return;
+  selected=r;editing=edit;delete form.dataset.action;
+  form.reset();$('error').textContent='';$('estimate').textContent='';
+  $('fields').hidden=!!r&&!editing;
+  for(const field of $('fields').querySelectorAll('input,select,textarea'))field.disabled=$('fields').hidden;
+  $('dialogTitle').textContent=r?r.employee+' · '+r.status:'Request leave';
+  const details=$('details');details.replaceChildren();$('actions').replaceChildren();
+  const button=(label,action,cls='primary')=>{const b=node($('actions'),'button',label,cls);b.value=action;b.type='submit';b.onclick=()=>{form.dataset.action=action}};
+  $('noteLabel').hidden=true;
+  if(!r || editing) {
+    fields.startsOn.min=fields.endsOn.min=iso(new Date());
+    if(editing){
+      $('dialogTitle').textContent='Edit request';
+      for(const field of ['kind','startsOn','endsOn','reason'])fields[field].value=r[field];
+      $('fields').oninput();
+      const cancel=node($('actions'),'button','Cancel');cancel.type='button';cancel.onclick=()=>openRequest(r);
+    }
+    button(editing?'Save changes':'Submit request',editing?'revise':'submit');
+  } else {
+    node(details,'p',r.kind+' · '+range(r)+' · '+r.units+' workday(s)');
+    node(details,'p',r.reason||'No reason supplied.');
+    if(profile.manager && conflict(r)){
+      const away=requests.filter(other=>other.status==='Approved' && other.team===r.team &&
+        weekdays(r.startsOn,r.endsOn).some(day=>day>=other.startsOn&&day<=other.endsOn));
+      node(details,'p',away.map(a=>a.employee+' ('+range(a)+')').join(', ')+
+        ' · Add a coverage plan before approving.','warning');
+    }
+    node(details,'h3','Activity');
+    for(const event of events.filter(e=>e.requestID===r.ID).sort((a,b)=>a.revision-b.revision)) {
+      const entry=node(details,'section','');
+      node(entry,'b',eventName(event)+' · '+event.actor);
+      node(entry,'p',new Date(event.occurredAt).toLocaleString());
+      if(event.note)node(entry,'p',event.note);
+      if(event.verification)node(entry,'p',event.verification,'Approved');
+    }
+    if(r.status==='Pending'){
+      $('noteLabel').hidden=false;
+      const owner=r.owner===profile.ID;
+      $('noteTitle').textContent=owner?'Message to reviewer':'Message or decision note';
+      fields.note.placeholder=owner?'Add context for your reviewer':'A note is required for rejection or a coverage conflict';
+      if(owner){
+        button('Withdraw','withdraw','Rejected');
+        const editButton=node($('actions'),'button','Edit request');
+        editButton.type='button';editButton.onclick=()=>openRequest(r,true);
+      }
+      button('Send message','comment',owner?'primary':'');
+    }
+    if(r.status==='Pending' && r.owner===profile.ID) {
+      node(details,'p','Messages are visible to your assigned reviewer.');
+    }
+    else if(r.status==='Pending' && profile.manager && r.reviewer===profile.ID) {
+      node(details,'p',demo?'Simulation · Approval checks ERP assignment, S/4HANA cost center and RAP leave overlaps.':'Approval checks ERP assignment, S/4HANA cost center and RAP leave overlaps.');
+      $('noteLabel').hidden=false;button('Reject','reject','Rejected');button('Approve','approve');
+    }
+  }
+  if(!$('editor').open)$('editor').showModal();
+  $('editor').scrollTop=0;
+}
+$('fields').oninput=()=>{
+  const start=fields.startsOn.value,end=fields.endsOn.value;
+  if(!start||!end){$('estimate').textContent='';return}
+  const days=weekdays(start,end).length;
+  const released=editing&&selected.startsOn.slice(0,4)===start.slice(0,4)?selected.units:0;
+  const left=balance(start.slice(0,4)).free+released-days;
+  $('estimate').textContent=days?days+' workday(s) · '+left+' days remaining':'Choose a valid range within one year including a weekday.';
+  if(days&&left<0)$('estimate').textContent='This exceeds your available allowance.';
+  if(days&&requests.some(r=>r.owner===profile.ID&&active(r)&&r.ID!==selected?.ID&&r.startsOn<=end&&r.endsOn>=start))
+    $('estimate').textContent='Dates overlap an existing request.';
+};
+form.onsubmit=async event=>{
+  event.preventDefault();
+  const action=event.submitter?.value||form.dataset.action;
+  delete form.dataset.action;
+  if(!action || form.dataset.busy)return;
+  form.dataset.busy='1';
+  const payload=selected?{ID:selected.ID,revision:selected.revision}:{};
+  if(!selected||editing)Object.assign(payload,{kind:fields.kind.value,startsOn:fields.startsOn.value,endsOn:fields.endsOn.value,reason:fields.reason.value});
+  else payload.note=fields.note.value;
+  const buttons=form.querySelectorAll('button');
+  buttons.forEach(b=>b.disabled=true);
+  try {
+    const saved=await api((demo?'/api/':base)+action,payload);
+    $('editor').close();$('filter').selectedIndex=0;$('search').value='';
+    const message=action==='comment'?'Message sent':action==='revise'?'Request updated':'Request saved · '+saved.status;
+    await load(message,saved.startsOn);
+    if(action==='comment'&&profile)openRequest(requests.find(r=>r.ID===saved.ID));
+  } catch(e){$('error').textContent=e.message}
+  finally{delete form.dataset.busy;buttons.forEach(b=>b.disabled=false)}
+};
+$('export').onclick=()=>{
+  const lines=[['Employee','Type','Start','End','Workdays','Status'],...filtered().map(r=>
+    [r.employee,r.kind,r.startsOn,r.endsOn,r.units,r.status])];
+  const quote=x=>'"'+String(x).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
+  const blob=new Blob([lines.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='leave-requests.csv';
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+$('editor').oncancel=e=>{if(form.dataset.busy)e.preventDefault()};
+$('close').onclick=()=>$('editor').close();
+$('new').onclick=()=>openRequest(null);
+$('prev').onclick=()=>{monday=shift(monday,-7);calendar()};
+$('next').onclick=()=>{monday=shift(monday,7);calendar()};
+$('filter').onchange=$('search').oninput=list;
+$('year').onchange=render;
+$('refresh').onclick=()=>load();
+$('user').onchange=()=>{page='Overview';$('eventFilter').selectedIndex=0;$('sort').selectedIndex=0;$('year').replaceChildren();$('filter').selectedIndex=0;$('search').value='';load()};
+$('reset').onclick=async()=>{
+  if(!confirm('Replace local demo records with the original fictional examples?'))return;
+  try{await api('/api/reset',{});$('user').onchange()}catch(e){$('notice').textContent=e.message}
+};
+(async()=>{
+  if(document.querySelector('meta[name="local-demo"]')) {
+    demo=true;
+    const {users}=await api('/demo');
+    for(const u of users)node($('user'),'option',u.displayName).value=u.ID;
+    $('user').value='arjun';$('identity').hidden=$('reset').hidden=false;
+    $('mode').textContent='Offline snapshot · Changes clear on reload · Fictional identities';
+  } else $('mode').textContent='SAP CAP · OData V4';
+  $('smallMode').textContent=$('mode').textContent;
+  await load();
+})().catch(e=>$('notice').textContent=e.message);})(fetch);})();</script></body></html>

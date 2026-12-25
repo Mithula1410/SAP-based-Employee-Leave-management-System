@@ -1,0 +1,58 @@
+{
+  "name": "leave-ops",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "cds-serve",
+    "demo": "node local/server.js",
+    "test": "node --test test/*.test.js",
+    "sap": "cds watch",
+    "verify:sap": "node test/verify-cap.js && npm run build && node stage.js",
+    "build": "cds build --production",
+    "test:ui": "node test/ui.js",
+    "preview": "node local/build-preview.js"
+  },
+  "dependencies": {
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap/cds": "^9",
+    "@cap-js/hana": "^2",
+    "@sap/xssec": "^4",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "jsdom": "^26"
+  },
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa",
+        "db": "hana"
+      },
+      "[development]": {
+        "db": {"kind":"sqlite","credentials":{"url":":memory:"}},
+        "auth": {
+          "kind": "mocked",
+          "users": {
+            "maya": {
+              "password": "demo",
+              "roles": [
+                "Employee"
+              ]
+            },
+            "arjun": {
+              "password": "demo",
+              "roles": [
+                "Employee",
+                "Manager"
+              ]
+            },
+            "*": false
+          }
+        }
+      }
+    }
+  }
+}

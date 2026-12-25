@@ -1,0 +1,11 @@
+node_modules/
+gen/
+*.sqlite*
+.env*
+.cdsrc-private.json
+default-env.json
+*.mtar
+mta_archives/
+*.log
+
+router/resources/

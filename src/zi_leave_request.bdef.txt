@@ -1,0 +1,40 @@
+managed implementation in class zbp_i_leave_request unique;
+strict ( 2 );
+
+define behavior for ZI_LEAVE_REQUEST
+persistent table zleave_req
+lock master
+etag master LocalLastChangedAt
+authorization master ( instance )
+{
+  create ( authorization : global );
+  update ( features : instance );
+  field ( readonly ) Status, StatusCriticality, CreatedAt, CreatedBy,
+                     LastChangedAt, LastChangedBy, LocalLastChangedAt;
+  field ( mandatory ) EmployeeId, EmployeeName, LeaveType, StartDate, EndDate;
+
+  determination initialize on modify { create; }
+  validation validateRequest on save { create; update; }
+
+  action ( features : instance ) approve result [1] $self;
+  action ( features : instance ) reject  result [1] $self;
+
+  field ( readonly, numbering : managed ) LeaveId;
+
+  mapping for zleave_req
+  {
+    LeaveId            = leave_id;
+    EmployeeId         = employee_id;
+    EmployeeName       = employee_name;
+    LeaveType          = leave_type;
+    StartDate          = start_date;
+    EndDate            = end_date;
+    Reason             = reason;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

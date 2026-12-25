@@ -1,0 +1,4 @@
+@EndUserText.label: 'Leave Management Analytics Service'
+define service ZUI_LEAVE_ANALYTICS_SRV {
+  expose ZI_LEAVE_ANALYTICS as LeaveAnalytics;
+}

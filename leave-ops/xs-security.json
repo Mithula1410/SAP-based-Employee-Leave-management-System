@@ -1,0 +1,31 @@
+{
+  "xsappname": "leave-ops",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Employee",
+      "description": "Employee leave operations"
+    },
+    {
+      "name": "$XSAPPNAME.Manager",
+      "description": "Manager leave operations"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Employee",
+      "description": "Submit and read own leave",
+      "scope-references": [
+        "$XSAPPNAME.Employee"
+      ]
+    },
+    {
+      "name": "Manager",
+      "description": "Review assigned leave",
+      "scope-references": [
+        "$XSAPPNAME.Employee",
+        "$XSAPPNAME.Manager"
+      ]
+    }
+  ]
+}

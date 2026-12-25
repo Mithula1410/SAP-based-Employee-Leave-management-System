@@ -1,0 +1,4 @@
+@EndUserText.label: 'Leave Request Service'
+define service ZUI_LEAVE_REQUEST_SRV {
+  expose ZI_LEAVE_REQUEST as LeaveRequest;
+}

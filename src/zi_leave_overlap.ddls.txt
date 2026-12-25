@@ -1,0 +1,10 @@
+@EndUserText.label: 'Approved absence intervals'
+@AccessControl.authorizationCheck: #CHECK
+define view entity ZI_LEAVE_OVERLAP as select from zleave_req
+{
+  key leave_id as LeaveId,
+      employee_id as EmployeeId,
+      start_date as StartDate,
+      end_date as EndDate
+}
+where status = 'APPROVED'

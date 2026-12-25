@@ -1,0 +1,65 @@
+_schema-version: '3.3'
+ID: leave-ops
+version: 1.0.0
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm install
+        - npm run build
+        - node stage.js
+modules:
+  - name: leave-ops-srv
+    type: nodejs
+    path: gen/srv
+    provides:
+      - name: srv-api
+        properties:
+          url: ${default-url}
+    requires:
+      - name: leave-ops-auth
+      - name: leave-ops-db
+      - name: leave-ops-destination
+      - name: leave-ops-connectivity
+  - name: leave-ops-deployer
+    type: hdb
+    path: gen/db
+    requires:
+      - name: leave-ops-db
+  - name: leave-ops-router
+    type: approuter.nodejs
+    path: router
+    parameters:
+      memory: 256M
+    requires:
+      - name: leave-ops-auth
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: ~{url}
+          forwardAuthToken: true
+resources:
+  - name: leave-ops-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+  - name: leave-ops-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+  - name: leave-ops-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+  - name: leave-ops-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: leave-ops-${org}-${space}

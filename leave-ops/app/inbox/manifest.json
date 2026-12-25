@@ -1,0 +1,94 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "leave.inbox",
+    "type": "application",
+    "title": "Leave register",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/leave/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.fe.templates": {},
+        "sap.ui.core": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "RequestsList",
+          "target": "RequestsList"
+        },
+        {
+          "pattern": "Requests({key}):?query:",
+          "name": "RequestsObject",
+          "target": "RequestsObject"
+        }
+      ],
+      "targets": {
+        "RequestsList": {
+          "type": "Component",
+          "id": "RequestsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Requests",
+              "initialLoad": "Enabled",
+              "navigation": {
+                "Requests": {
+                  "detail": {
+                    "route": "RequestsObject"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "RequestsObject": {
+          "type": "Component",
+          "id": "RequestsObject",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Requests"
+            }
+          }
+        }
+      }
+    }
+  }
+}

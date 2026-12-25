@@ -1,0 +1,5 @@
+@MappingRole: true
+define role ZLO_ASSIGNMENT {
+  grant select on ZLO_Assignment
+    where (CompanyCode) = aspect pfcg_auth( ZLO_HR, BUKRS, ACTVT = '03' );
+}

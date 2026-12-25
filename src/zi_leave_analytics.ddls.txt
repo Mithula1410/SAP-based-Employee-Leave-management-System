@@ -1,0 +1,10 @@
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Leave Management Analytics'
+
+define view entity ZI_LEAVE_ANALYTICS
+  as select from zleave_req
+{
+  key status as Status,
+      count( * ) as RequestCount
+}
+group by status
