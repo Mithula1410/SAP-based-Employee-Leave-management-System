@@ -1,0 +1,38 @@
+name: Publish Orbit demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'leave-ops/Preview.html'
+      - '.github/workflows/pages.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify demo workflows
+        run: node --test leave-ops/test/*.test.js
+      - name: Build static demo
+        run: |
+          mkdir -p public
+          cp leave-ops/Preview.html public/index.html
+          cp -R docs/screenshots public/screenshots
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
