@@ -4,6 +4,8 @@
 
 [Quick start](#quick-start) · [Architecture](#architecture) · [SAP setup](leave-ops/SAP-SETUP.md) · [Eclipse ADT](ADT-START.md) · [Tests](#tests)
 
+![Manager overview showing pending requests, coverage conflicts, team availability and the request register](docs/screenshots/manager.png)
+
 ## Quick start
 
 Use **Node.js 24 or 26**. The local application uses built-in SQLite and needs no package installation.
@@ -26,6 +28,14 @@ Open [Orbit on localhost](http://127.0.0.1:4317). On Windows, double-click `leav
 4. **Follow up** — Submit a new request for a future weekday, edit its dates, and send a message. Switch back to Arjun and open **Activity → Messages**.
 
 An employee can withdraw a pending request. Withdrawal and rejection release the reservation. A stale revision receives HTTP 409, preventing a second decision from overwriting the first.
+
+## Screenshots
+
+| Employee dashboard | Manager review |
+| --- | --- |
+| ![Employee allowance, reservations and request history](docs/screenshots/employee.png) | ![Review panel with overlapping absence and coverage warning](docs/screenshots/review.png) |
+
+Captured in Chrome from the self-contained demo with fictional records. The [capture script](docs/capture.mjs) runs when the preview changes.
 
 ## Architecture
 
